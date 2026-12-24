@@ -12,7 +12,7 @@ This page shows how to use each class without a running OpenVoiceOS.
 
 ## Language
 
-Give `lang` as a keyword argument. Without it, these methods try to detect the language: `select_answer`, `extract_answer`, `get_best_passage`, `tldr`, `get_spoken_answer`, `spoken_answer` and `retrieve_from_corpus`. The detection needs a language detection plugin of `ovos-plugin-manager`, and this package installs none.
+Give `lang` as a keyword argument. Without it, `rerank` and `query` use the `lang` of the solver. These methods try to detect the language instead: `select_answer`, `extract_answer`, `get_best_passage`, `tldr`, `get_spoken_answer`, `spoken_answer`, `long_answer`, `visual_answer`, `search` and `retrieve_from_corpus`. The methods `get_data`, `get_expanded_answer` and `stream_utterances` call `get_spoken_answer`, so they also try to detect it. The detection needs a language detection plugin of `ovos-plugin-manager`, and this package installs none.
 
 The solver removes English stopwords when the language is English. It removes no stopwords for other languages. It gives `bm25s` no stemmer, so different forms of a word do not match.
 

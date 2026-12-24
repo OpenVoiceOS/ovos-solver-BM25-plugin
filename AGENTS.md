@@ -45,6 +45,8 @@ The workflow files run no lint command.
 
 ## Releases
 
-A merge into `dev` publishes a prerelease (`release_workflow.yml`). A push to `master` publishes a stable release (`publish_stable.yml`). Both write `version.py`, so do not edit it.
+A merge into `dev` publishes a prerelease (`release_workflow.yml`). The shared workflow publishes none for a pull request that changes only documentation. It also publishes none for a pull request that `allcontributors[bot]` or `pre-commit-ci[bot]` opens. Documentation means pages and images in `docs/`, and Markdown files in the root other than the changelog and licence texts. A change to `docs/check_examples.py` thus publishes a prerelease.
+
+A push to `master` publishes a stable release (`publish_stable.yml`). The two release workflows write `version.py`, so do not edit it.
 
 Open pull requests against `dev`.
