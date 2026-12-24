@@ -8,7 +8,7 @@ verify: python3 docs/check_examples.py
 see: python.md, question-answering.md
 -->
 
-This page lists the entry points of the package. It says where OpenVoiceOS loads them.
+This page lists the entry points of the package. It shows how the Common Query pipeline and `ovos-persona` use them. For the sentence plugin and the summarizer, see [Use from Python](python.md).
 
 ## Entry points
 

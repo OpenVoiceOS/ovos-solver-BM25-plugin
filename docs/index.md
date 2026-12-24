@@ -21,6 +21,6 @@ For the install and the configuration, read the [README](../README.md).
 
 | Page | What you get there |
 | --- | --- |
-| [Plugins](plugins.md) | The five entry points and where OpenVoiceOS loads them |
+| [Plugins](plugins.md) | The five entry points, the Common Query reranker and the persona handlers |
 | [Use from Python](python.md) | How to rank answers, take a sentence, summarize and search a corpus |
 | [Question answering](question-answering.md) | Question and answer corpora, the two dataset classes and their limit |

@@ -67,7 +67,7 @@ for score, answer in solver.rerank("what is the speed of light", answers, lang="
 
 | Page | What you get there |
 | --- | --- |
-| [Plugins](docs/plugins.md) | The five entry points and where OpenVoiceOS loads them |
+| [Plugins](docs/plugins.md) | The five entry points, the Common Query reranker and the persona handlers |
 | [Use from Python](docs/python.md) | How to rank answers, take a sentence, summarize and search a corpus |
 | [Question answering](docs/question-answering.md) | Question and answer corpora, the two dataset classes and their limit |
 | [OVOS technical manual: agent plugins](https://openvoiceos.github.io/beta-technical-manual/agent-plugins/) | The solver plugin types and the agent engine types of OpenVoiceOS |
