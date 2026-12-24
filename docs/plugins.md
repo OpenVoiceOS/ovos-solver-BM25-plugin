@@ -24,7 +24,7 @@ This page lists the entry points of the package. It says where OpenVoiceOS loads
 
 ## Common Query reranker
 
-The [Common Query pipeline](https://openvoiceos.github.io/beta-technical-manual/cq-pipeline/) asks the skills a question and can rank their answers with a reranker. The [README](../README.md#configuration) shows the configuration that selects `ovos-choice-solver-bm25`.
+The [Common Query pipeline](https://openvoiceos.github.io/beta-technical-manual/cq-pipeline/) asks the skills a question and can rank their answers with a reranker. The [README](../README.md#configuration) shows the configuration that selects `ovos-choice-solver-bm25`. The default configuration does not run this pipeline.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,11 @@ flowchart LR
 
 Two keys of the pipeline section change what you get with BM25:
 
-- `min_reranker_score` (default `0.2`): the pipeline drops each answer with a lower score. BM25 scores are not limited to the range 0 to 1. An answer that does not use the words of the question gets a low score. When the pipeline drops all answers, it gives no answer.
+- `min_reranker_score` (default `0.2`): the pipeline drops each answer with a lower score. BM25 scores are not limited to the range 0 to 1.
+
+  An answer that shares no word with the question gets the score 0. The score also depends on the number of answers. Take an answer that shares one word with the question, one time in each. When it is the only answer, its score is below `0.2`.
+
+  When the pipeline drops all answers, it gives no answer. Set `min_reranker_score` to `0` to stop this filter.
 - `ignore_skill_scores` (default `true`): the order of the reranker replaces the confidence order of the skills.
 
 ## Persona

@@ -1,7 +1,7 @@
 # Question answering
 
 <!-- agent-hint
-covers: question and answer corpora, the SQuAD and FreebaseQA classes, the TypeError limit and the query method
+covers: question and answer corpora, the SQuAD and FreebaseQA classes, the methods that fail and the query method
 source: ovos_bm25_solver/__init__.py, ovos_bm25_solver/demo.py
 generated: no
 verify: python3 docs/check_examples.py
@@ -12,7 +12,9 @@ This page shows how to search question and answer pairs. It also states which me
 
 ## Limit
 
-`get_spoken_answer`, `spoken_answer` and `retrieve_from_corpus` of `BM25QACorpusSolver` raise `TypeError`. The `QACorpusSolver` base class of `ovos-plugin-manager` gives the `lang` argument two times to its parent method. Methods that call these three, such as `stream_utterances`, fail too. `search` catches the error and returns an empty dictionary. See [ovos-plugin-manager issue 530](https://github.com/OpenVoiceOS/ovos-plugin-manager/issues/530).
+`get_spoken_answer`, `spoken_answer` and `retrieve_from_corpus` of `BM25QACorpusSolver` fail for every question. The `QACorpusSolver` base class of `ovos-plugin-manager` gives `lang` to its parent method as a positional argument. The parent method does not see it as a keyword. It tries to detect the language, and then gets `lang` two times. The error is `TypeError`.
+
+When no language detection plugin loads, a question of more than one word raises a `ValueError` first. Methods that call these three, such as `stream_utterances`, fail too. With `lang`, `search` catches the error and returns an empty dictionary. See [ovos-plugin-manager issue 530](https://github.com/OpenVoiceOS/ovos-plugin-manager/issues/530).
 
 The two dataset classes inherit from `BM25QACorpusSolver`, so their plugins do not answer.
 

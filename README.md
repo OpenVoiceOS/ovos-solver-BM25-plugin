@@ -36,6 +36,8 @@ The Common Query pipeline can rank the answers of the skills with `ovos-choice-s
 }
 ```
 
+The default configuration does not run the Common Query pipeline. Add `ovos-common-query-pipeline-plugin` to the `intents.pipeline` list, as the [manual](https://openvoiceos.github.io/beta-technical-manual/cq-pipeline/) shows. Your list replaces the default list, so keep the other entries in it.
+
 The reranker, the sentence plugin and the summarizer read only `lang` from the keys below.
 
 The corpus classes and the two dataset classes read these keys from the `config` dictionary that you give them:
